@@ -22,16 +22,16 @@ namespace Fishing_Game_2d_Try.Canyas
         public int PrimerIndice { get { return primerIndice; } set { primerIndice = value; } }
         public int UltimoIndice { get { return ultimoIndice; } set { ultimoIndice = value; } }
         public bool Equipado { get { return equipado; } set { equipado = value; } }
-        public byte Esperando(Pescador pescador)
+        public byte Esperando(Inventario inventario)
         {
             ConsoleKeyInfo boton;
-            int[] referencia = {pescador.Inventario.Oro, acierto};
+            int[] referencia = {inventario.Oro, acierto};
             var instanciador = new TimerDeEspera();
             var timer = new Timer(instanciador.EventoDePesca, referencia, 0, 2000);
             do
             {
                 boton = Console.ReadKey(true);
-            } while (boton.Key != ConsoleKey.Enter);
+            } while (boton.Key != ConsoleKey.DownArrow);
             timer.Dispose();
             return instanciador.Ticks;
         }

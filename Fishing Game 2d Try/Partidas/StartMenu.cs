@@ -15,7 +15,7 @@ namespace Fishing_Game_2d_Try.Partidas
 {
     internal class StartMenu
     {
-        private List<Pescador> pescadores;
+        private List<Pescador> pescadores = new List<Pescador>();
 
         public void MostrarPersonajes(int contador)
         {
@@ -79,10 +79,15 @@ namespace Fishing_Game_2d_Try.Partidas
                 contador--;
                 MostrarPersonajes(contador);
             }
-            if (boton.Key == ConsoleKey.Enter && contador != pescadores.Count)
+            if (boton.Key == ConsoleKey.Enter && contador != pescadores.Count)  //Empieza la partida y la guarda cuando termine
             {
+                string pathPescadores = @"..\..\..\Memoria\pescadores.json";
+                var options = new JsonSerializerOptions { WriteIndented = true };
                 Partida partida = new Partida();
                 partida.MostrarMenu(pescadores[contador]);
+                string jsonPescadores = JsonSerializer.Serialize(pescadores, options);
+                File.WriteAllText(pathPescadores, jsonPescadores);
+                MostrarPersonajes(contador);
             }
             if(boton.Key == ConsoleKey.Enter && contador == pescadores.Count) 
                 CrearPersonaje(contador);
@@ -193,7 +198,7 @@ namespace Fishing_Game_2d_Try.Partidas
                     }
                     else Console.WriteLine(borrarPersonaje[i]);
                 }
-                boton = Console.ReadKey();
+                boton = Console.ReadKey(true);
             } while (boton.Key != ConsoleKey.Enter && boton.Key != ConsoleKey.UpArrow && boton.Key != ConsoleKey.DownArrow);
             
             if(boton.Key == ConsoleKey.DownArrow && contador != 1)

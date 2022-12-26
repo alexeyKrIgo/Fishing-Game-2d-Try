@@ -18,49 +18,51 @@ namespace Fishing_Game_2d_Try.Canyas
             int[] numeros = (int[])referencia;
             int oro = numeros[0];
             int acierto = numeros[1];
-            Console.Clear();
             switch (ticks)
             {
                 case 0:
+                    Console.Clear();
                     Console.WriteLine("Fishing .");
                     Program.TextWriter(oro);
                     ticks++;
                     probabilidad = random.Next(1, 1001); break;
                 case 1:
+                    Console.Clear();
                     Console.WriteLine("Fishing . .");
                     Program.TextWriter(oro);
                     ticks++;
                     probabilidad = random.Next(1, 1001); break;
                 case 2:
+                    Console.Clear();
                     Console.WriteLine("Fishing . . .");
                     Program.TextWriter(oro);
                     ticks++;
                     probabilidad = random.Next(1, 1001); break;
+                case 3: ticks++; break;
+                default: break;
             }
-            if (probabilidad > acierto && ticks == 3)
+            if (ticks == 4)
             {
                 Console.Clear();
-                Console.WriteLine("No has pescado nada..., presiona Enter para continuar");
+                Console.WriteLine("No ha picado nada..., presiona DownArrow para continuar");
                 Program.TextWriter(oro);
-                ticks = 4;
             }
-            if (probabilidad <= acierto && ticks == 3)
+            if (probabilidad <= acierto && ticks <= 3)
             {
                 Console.Clear();
-                Console.WriteLine("Ha picado algo, presiona Enter para sacar la caña");
+                Console.WriteLine("Ha picado algo, presiona DownArrow para sacar la caña");
                 Program.TextWriter(oro);
                 ticks = 5;
             }
-            if (ticks >= 5)
+            if (ticks >= 5 && ticks != 7)
             {
                 ticks++;
             }
             if (ticks == 7)
             {
                 Console.Clear();
-                Console.WriteLine("Se ha escapado..., presiona Enter para continuar");
+                Console.WriteLine("Se ha escapado..., presiona DownArrow para continuar");
                 Program.TextWriter(oro);
-                probabilidad = 0;
             }
         }
     }
