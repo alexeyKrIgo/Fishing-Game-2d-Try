@@ -1,0 +1,32 @@
+[
+  {
+    "Nombre": "Sardina",
+    "Cantidad": 0,
+    "PrimerIndice": 1,
+    "UltimoIndice": 50
+  },
+  {
+    "Nombre": "Carpa",
+    "Cantidad": 0,
+    "PrimerIndice": 51,
+    "UltimoIndice": 75
+  },
+  {
+    "Nombre": "Lucio",
+    "Cantidad": 0,
+    "PrimerIndice": 76,
+    "UltimoIndice": 85
+  },
+  {
+    "Nombre": "Salmon",
+    "Cantidad": 0,
+    "PrimerIndice": 86,
+    "UltimoIndice": 95
+  },
+  {
+    "Nombre": "Pez Espada",
+    "Cantidad": 0,
+    "PrimerIndice": 96,
+    "UltimoIndice": 100
+  }
+]

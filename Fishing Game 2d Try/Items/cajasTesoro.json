@@ -1,0 +1,14 @@
+[
+  {
+    "Nombre": "Caja B\u00E1sica",
+    "Cantidad": 0,
+    "PrimerIndice": 1,
+    "UltimoIndice": 70
+  },
+  {
+    "Nombre": "Caja B\u00E1sica Rara",
+    "Cantidad": 0,
+    "PrimerIndice": 71,
+    "UltimoIndice": 101
+  }
+]
