@@ -14,10 +14,10 @@ namespace Fishing_Game_2d_Try.Items
         private int ultimoIndice;
         private int velocidad;
 
-        public string Nombre { get { return nombre; }}
-        public int Cantidad { get { return cantidad; }}
-        public int PrimerIndice { get { return primerIndice; }}
-        public int UltimoIndice { get { return ultimoIndice; }}
-        public int Velocidad { get { return velocidad; }} //Añadir velocidad al loot!!!
+        public string Nombre { get { return nombre; } set { nombre = value; } }
+        public int Cantidad { get { return cantidad; } set { cantidad = value; } }
+        public int PrimerIndice { get { return primerIndice; } set { primerIndice = value; } }
+        public int UltimoIndice { get { return ultimoIndice; }set { ultimoIndice = value; } }
+        public int Velocidad { get { return velocidad; } set { velocidad = value; } } //Añadir velocidad al loot!!!
     }
 }

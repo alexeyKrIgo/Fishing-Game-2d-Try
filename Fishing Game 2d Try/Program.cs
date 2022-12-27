@@ -20,16 +20,26 @@ class Program
         } while (botonStart.Key != ConsoleKey.Enter);
         StartMenu menu = new StartMenu();
         byte contador = 0;
-        menu.MostrarPersonajes(contador); 
+        menu.MostrarPersonajes(contador);
     }
-    public static void TextWriter(int oro)
+    public static void TextWriter(int oro, string nombreCanya, string nickname)
     {
         for (byte i = 0; i < 10; i++)
         {
             if (i < 9)
                 Console.WriteLine("");
             else
-                Console.WriteLine("{0,30}: {1}", "Oro", oro);
+                Console.WriteLine(nickname + ": " + nombreCanya + "{0,20}: {1}", "Oro", oro);
+        }
+    }
+    public static void TextWriterInventario(int oro, string nickname)
+    {
+        for (byte i = 0; i < 10; i++)
+        {
+            if (i < 9)
+                Console.WriteLine("");
+            else
+                Console.WriteLine(nickname + ": " + "{0,20}: {1}", "Oro", oro);
         }
     }
 }

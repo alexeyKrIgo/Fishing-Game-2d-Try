@@ -45,11 +45,11 @@ namespace Fishing_Game_2d_Try.Partidas
                     if (i == contador && contador != pescadores.Count)
                     {
                         Console.ForegroundColor = ConsoleColor.Yellow;
-                        Console.WriteLine(pescadores[i].Nickname);
+                        Console.WriteLine(pescadores[i].Nickname + ": " + pescadores[i].Oficio);
                         Console.ForegroundColor = ConsoleColor.White;
                     }
                     if (i != contador && i != pescadores.Count)
-                        Console.WriteLine(pescadores[i].Nickname);
+                        Console.WriteLine(pescadores[i].Nickname + ": " + pescadores[i].Oficio);
                     if (i == contador && contador == pescadores.Count)
                     {
                         Console.ForegroundColor = ConsoleColor.Yellow;
@@ -163,17 +163,9 @@ namespace Fishing_Game_2d_Try.Partidas
             string jsonCanyas = File.ReadAllText(pathCanyas);
             List<CanyaPescar> canyas = JsonSerializer.Deserialize<List<CanyaPescar>>(jsonCanyas);
 
-            switch (pescadores[indicePersonaje].Oficio)
-            {
-                case "Cazador de Tesoros":
-                    pescadores[indicePersonaje].Inventario.CanyasPescar.Add(new CanyaPescar());
-                    pescadores[indicePersonaje].Inventario.CanyasPescar[0] = canyas.Find(x => x.Nombre == "Caña sin Cebo");
-                    break;
-                case "Pescador Tradicional":
-                    pescadores[indicePersonaje].Inventario.CanyasPescar.Add(new CanyaPescar());
-                    pescadores[indicePersonaje].Inventario.CanyasPescar[0] = canyas.Find(x => x.Nombre == "Caña de Madera");
-                    break;
-            }
+            pescadores[indicePersonaje].Inventario.CanyasPescar.Add(new CanyaPescar());
+            pescadores[indicePersonaje].Inventario.CanyasPescar[0] = canyas.Find(x => x.Nombre == "Caña sin Cebo");
+                    
             string jsonPescadores = JsonSerializer.Serialize(pescadores, options);
             File.WriteAllText(pathPescadores, jsonPescadores);
             MostrarPersonajes(indicePersonaje);

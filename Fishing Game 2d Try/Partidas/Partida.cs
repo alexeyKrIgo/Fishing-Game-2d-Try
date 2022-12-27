@@ -60,7 +60,7 @@ namespace Fishing_Game_2d_Try.Partidas
                     }
                     break;
                 case 2:
-                    pescador.Inventario.MostrarMenu(); MostrarMenu(pescador); break;
+                    pescador.Inventario.MostrarMenu(pescador.Nickname); MostrarMenu(pescador); break;
             }
         }
     }

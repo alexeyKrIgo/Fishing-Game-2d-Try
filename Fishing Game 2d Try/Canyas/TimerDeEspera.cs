@@ -15,27 +15,27 @@ namespace Fishing_Game_2d_Try.Canyas
         public byte Ticks { get { return ticks; } }
         public void EventoDePesca(object referencia)
         {
-            int[] numeros = (int[])referencia;
-            int oro = numeros[0];
-            int acierto = numeros[1];
+            string[] numeros = (string[])referencia;
+            int oro = Convert.ToInt32(numeros[0]);
+            int acierto = Convert.ToInt32(numeros[1]);
             switch (ticks)
             {
                 case 0:
                     Console.Clear();
                     Console.WriteLine("Fishing .");
-                    Program.TextWriter(oro);
+                    Program.TextWriter(oro, numeros[2], numeros[3]);
                     ticks++;
                     probabilidad = random.Next(1, 1001); break;
                 case 1:
                     Console.Clear();
                     Console.WriteLine("Fishing . .");
-                    Program.TextWriter(oro);
+                    Program.TextWriter(oro, numeros[2], numeros[3]);
                     ticks++;
                     probabilidad = random.Next(1, 1001); break;
                 case 2:
                     Console.Clear();
                     Console.WriteLine("Fishing . . .");
-                    Program.TextWriter(oro);
+                    Program.TextWriter(oro, numeros[2], numeros[3]);
                     ticks++;
                     probabilidad = random.Next(1, 1001); break;
                 case 3: ticks++; break;
@@ -45,13 +45,13 @@ namespace Fishing_Game_2d_Try.Canyas
             {
                 Console.Clear();
                 Console.WriteLine("No ha picado nada..., presiona DownArrow para continuar");
-                Program.TextWriter(oro);
+                Program.TextWriter(oro, numeros[2], numeros[3]);
             }
             if (probabilidad <= acierto && ticks <= 3)
             {
                 Console.Clear();
                 Console.WriteLine("Ha picado algo, presiona DownArrow para sacar la caña");
-                Program.TextWriter(oro);
+                Program.TextWriter(oro, numeros[2], numeros[3]);
                 ticks = 5;
             }
             if (ticks >= 5 && ticks != 7)
@@ -62,7 +62,7 @@ namespace Fishing_Game_2d_Try.Canyas
             {
                 Console.Clear();
                 Console.WriteLine("Se ha escapado..., presiona DownArrow para continuar");
-                Program.TextWriter(oro);
+                Program.TextWriter(oro, numeros[2], numeros[3]);
             }
         }
     }

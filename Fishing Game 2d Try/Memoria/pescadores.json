@@ -7,17 +7,59 @@
         {
           "Nombre": "Ca\u00F1a sin Cebo",
           "Acierto": 200,
-          "MultiplicadorOro": 0,
           "PrimerIndice": 1,
           "UltimoIndice": 100,
-          "Equipado": false
+          "Equipado": true
         }
       ],
       "Ingredientes": [],
       "Oro": 0,
       "Loot": [],
-      "Cajas": []
+      "Cajas": [
+        {
+          "Nombre": "Caja B\u00E1sica",
+          "Cantidad": 2,
+          "PrimerIndice": 1,
+          "UltimoIndice": 70,
+          "Velocidad": 100
+        }
+      ]
     },
     "Oficio": "Cazador de Tesoros"
+  },
+  {
+    "Nickname": "Prueba 2",
+    "Inventario": {
+      "ID": 0,
+      "CanyasPescar": [
+        {
+          "Nombre": "Ca\u00F1a sin Cebo",
+          "Acierto": 200,
+          "PrimerIndice": 1,
+          "UltimoIndice": 100,
+          "Equipado": true
+        }
+      ],
+      "Ingredientes": [],
+      "Oro": 0,
+      "Loot": [
+        {
+          "Nombre": "Lucio",
+          "Cantidad": 1,
+          "PrimerIndice": 76,
+          "UltimoIndice": 85,
+          "Velocidad": 100
+        },
+        {
+          "Nombre": "Pez Espada",
+          "Cantidad": 1,
+          "PrimerIndice": 96,
+          "UltimoIndice": 100,
+          "Velocidad": 100
+        }
+      ],
+      "Cajas": []
+    },
+    "Oficio": "Pescador Tradicional"
   }
 ]
