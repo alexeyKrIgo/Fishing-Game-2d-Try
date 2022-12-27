@@ -6,6 +6,7 @@ using System.Text;
 using System.Threading.Tasks;
 using Fishing_Game_2d_Try.Items;
 using Fishing_Game_2d_Try.Memoria;
+using Fishing_Game_2d_Try.Partidas;
 using System.IO;
 using System.Text.Json;
 
@@ -20,38 +21,64 @@ namespace Fishing_Game_2d_Try.Canyas
             string path = @"..\..\..\Items\cajasTesoro.json";
             string json = File.ReadAllText(path);
             cajas = JsonSerializer.Deserialize<List<CajaTesoro>>(json);
-            Random random = new Random();   
+            Random random = new Random();
+            ObtenerInteractivo animacion = new ObtenerInteractivo();
+            ConsoleKeyInfo boton;
 
             if (inventario.Cajas.Count == 0)
             {
-                int item = random.Next(canya.PrimerIndice, canya.UltimoIndice + 1);
-                inventario.Cajas.Add(new CajaTesoro());
-                inventario.Cajas[0] = cajas.Find(x => x.PrimerIndice <= item && x.UltimoIndice >= item);
-                inventario.Cajas[0].Cantidad++;
-                Console.Clear();
-                Console.WriteLine("Has obtenido: " + inventario.Cajas[0].Nombre + "; pulsa Enter para continuar");
-                Program.TextWriter(inventario.Oro);
+                int item = random.Next(canya.PrimerIndice, canya.UltimoIndice + 1); //Referencia para obtener el cofre correspondiente a la suerte
+                CajaTesoro caja = cajas.Find(x => x.PrimerIndice <= item && x.UltimoIndice >= item);
+                var timer = new Timer(animacion.AnimacionDificultad_1, null, 0, caja.Velocidad);
+                do
+                {
+                    boton = Console.ReadKey(true);
+                } while (boton.Key != ConsoleKey.Enter);
+                timer.Change(-1, -1);
+                if(animacion.Contador >= animacion.Inicio && animacion.Contador <= animacion.Final)
+                {
+
+                    inventario.Cajas.Add(new CajaTesoro());
+                    inventario.Cajas[0] = cajas.Find(x => x.PrimerIndice <= item && x.UltimoIndice >= item);
+                    inventario.Cajas[0].Cantidad++;
+                    Console.WriteLine("Has obtenido: " + inventario.Cajas[0].Nombre + "; pulsa Enter para continuar");
+                }
+                else
+                {
+                    Console.WriteLine("El pez se ha escapado..., Enter para continuar");
+                }
+                timer.Dispose();
             }
             else
             {
                 int item = random.Next(canya.PrimerIndice, canya.UltimoIndice + 1);
-                if (inventario.Cajas.Exists(x => x.PrimerIndice <= item && x.UltimoIndice >= item))
+                CajaTesoro caja = cajas.Find(x => x.PrimerIndice <= item && x.UltimoIndice >= item);
+                var timer = new Timer(animacion.AnimacionDificultad_1, null, 0, caja.Velocidad);
+                do
                 {
-                    int indiceItem = inventario.Cajas.FindIndex(x => x.PrimerIndice <= item && x.UltimoIndice >= item);
-                    inventario.Cajas[indiceItem].Cantidad++;
-                    Console.Clear();
-                    Console.WriteLine("Has obtenido: " + inventario.Cajas[indiceItem].Nombre + "; pulsa Enter para continuar");
-                    Program.TextWriter(inventario.Oro);
-                }
-                else
+                    boton = Console.ReadKey(true);
+                } while (boton.Key != ConsoleKey.Enter);
+                timer.Change(-1, -1);
+                if(animacion.Contador >= animacion.Inicio && animacion.Contador <= animacion.Final)
                 {
-                    inventario.Cajas.Add(new CajaTesoro());
-                    inventario.Cajas[inventario.Cajas.Count - 1] = cajas.Find(x => x.PrimerIndice <= item && x.UltimoIndice >= item);
-                    inventario.Cajas[inventario.Cajas.Count - 1].Cantidad++;
-                    Console.Clear();
-                    Console.WriteLine("Has obtenido: " + inventario.Cajas[inventario.Cajas.Count - 1].Nombre + "; pulsa Enter para continuar");
-                    Program.TextWriter(inventario.Oro);
+                    if (inventario.Cajas.Exists(x => x.PrimerIndice <= item && x.UltimoIndice >= item))
+                    {
+                        int indiceItem = inventario.Cajas.FindIndex(x => x.PrimerIndice <= item && x.UltimoIndice >= item);
+                        inventario.Cajas[indiceItem].Cantidad++;
+                        Console.WriteLine("Has obtenido: " + inventario.Cajas[indiceItem].Nombre + "; pulsa Enter para continuar");
+                    }
+                    else
+                    {
+                        inventario.Cajas.Add(new CajaTesoro());
+                        inventario.Cajas[inventario.Cajas.Count - 1] = cajas.Find(x => x.PrimerIndice <= item && x.UltimoIndice >= item);
+                        inventario.Cajas[inventario.Cajas.Count - 1].Cantidad++;
+                        Console.WriteLine("Has obtenido: " + inventario.Cajas[inventario.Cajas.Count - 1].Nombre + "; pulsa Enter para continuar");
+                    }
+                }else
+                {
+                    Console.WriteLine("El pez se ha escapado..., Enter para continuar");
                 }
+                timer.Dispose();
             }
         }
     }

@@ -20,7 +20,7 @@ class Program
         } while (botonStart.Key != ConsoleKey.Enter);
         StartMenu menu = new StartMenu();
         byte contador = 0;
-        menu.MostrarPersonajes(contador);
+        menu.MostrarPersonajes(contador); 
     }
     public static void TextWriter(int oro)
     {

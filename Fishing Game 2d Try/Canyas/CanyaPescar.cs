@@ -27,7 +27,7 @@ namespace Fishing_Game_2d_Try.Canyas
             ConsoleKeyInfo boton;
             int[] referencia = {inventario.Oro, acierto};
             var instanciador = new TimerDeEspera();
-            var timer = new Timer(instanciador.EventoDePesca, referencia, 0, 2000);
+            var timer = new Timer(instanciador.EventoDePesca, referencia, 0, 4000);
             do
             {
                 boton = Console.ReadKey(true);
