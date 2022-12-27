@@ -4,13 +4,17 @@
     "Cantidad": 0,
     "PrimerIndice": 1,
     "UltimoIndice": 70,
-    "Velocidad": 100
+    "Velocidad": 100,
+    "OroPrimerIndice": 0,
+    "OroUltimoIndice": 5
   },
   {
     "Nombre": "Caja B\u00E1sica Rara",
     "Cantidad": 0,
     "PrimerIndice": 71,
     "UltimoIndice": 101,
-    "Velocidad": 100
+    "Velocidad": 100,
+    "OroPrimerIndice": 0,
+    "OroUltimoIndice": 10
   }
 ]

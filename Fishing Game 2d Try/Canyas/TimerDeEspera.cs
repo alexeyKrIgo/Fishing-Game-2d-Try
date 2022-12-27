@@ -22,19 +22,19 @@ namespace Fishing_Game_2d_Try.Canyas
             {
                 case 0:
                     Console.Clear();
-                    Console.WriteLine("Fishing .");
+                    Console.WriteLine("Pescando .");
                     Program.TextWriter(oro, numeros[2], numeros[3]);
                     ticks++;
                     probabilidad = random.Next(1, 1001); break;
                 case 1:
                     Console.Clear();
-                    Console.WriteLine("Fishing . .");
+                    Console.WriteLine("Pescando . .");
                     Program.TextWriter(oro, numeros[2], numeros[3]);
                     ticks++;
                     probabilidad = random.Next(1, 1001); break;
                 case 2:
                     Console.Clear();
-                    Console.WriteLine("Fishing . . .");
+                    Console.WriteLine("Pescando . . .");
                     Program.TextWriter(oro, numeros[2], numeros[3]);
                     ticks++;
                     probabilidad = random.Next(1, 1001); break;

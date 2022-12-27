@@ -1,10 +1,13 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Data;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using Fishing_Game_2d_Try.Canyas;
 using Fishing_Game_2d_Try.Items;
+using System.IO;
+using System.Text.Json;
 
 namespace Fishing_Game_2d_Try.Memoria
 {
@@ -58,14 +61,14 @@ namespace Fishing_Game_2d_Try.Memoria
                     contador--;
             } while (boton.Key != ConsoleKey.Enter && boton.Key != ConsoleKey.Escape);
             if (boton.Key == ConsoleKey.Enter)
-                switch (contador)
+                switch (contador) //Opcion del menú que se ha escogido
                 {
-                    case 0: byte contadorCanyas = 0; MostrarCanyas(contadorCanyas, nickname); break;
-                    case 2: MostrarLoot(nickname); break;
-                    case 3: MostrarCajas(nickname); break;
+                    case 0: byte contadorCanyas = 0; MostrarCanyas(contadorCanyas); MostrarMenu(nickname); break;
+                    case 2: MostrarLoot(); MostrarMenu(nickname); break;
+                    case 3: byte contadorCajas = 0;  MostrarCajas(contadorCajas); MostrarMenu(nickname); break;
                 }
         }
-        private void MostrarCanyas(byte contador, string nickname)
+        private void MostrarCanyas(byte contador)
         {
             Console.Clear();
             for (byte i = 0; i < CanyasPescar.Count; i++)
@@ -105,9 +108,9 @@ namespace Fishing_Game_2d_Try.Memoria
                     }
                 }
             }
-            ElegirCanya(contador, nickname);
+            ElegirCanya(contador);
         }
-        private void ElegirCanya(byte contador, string nickname)
+        private void ElegirCanya(byte contador)
         {
             ConsoleKeyInfo boton;
             do 
@@ -116,17 +119,17 @@ namespace Fishing_Game_2d_Try.Memoria
                 if (boton.Key == ConsoleKey.DownArrow && contador != CanyasPescar.Count - 1)
                 {
                     contador++;
-                    MostrarCanyas(contador, nickname);
+                    MostrarCanyas(contador);
                 }
                 if (boton.Key == ConsoleKey.UpArrow && contador != 0)
                 {
                     contador--;
-                    MostrarCanyas(contador, nickname);
+                    MostrarCanyas(contador);
                 }
             } while (boton.Key != ConsoleKey.Enter && boton.Key != ConsoleKey.Escape);
             switch (boton.Key)
             {
-                case ConsoleKey.Escape: MostrarMenu(nickname); break;
+                case ConsoleKey.Escape: break;
                 case ConsoleKey.Enter:
                     int indiceCanya;
                     if (CanyasPescar[contador].Equipado == false)
@@ -136,19 +139,19 @@ namespace Fishing_Game_2d_Try.Memoria
                             indiceCanya = CanyasPescar.FindIndex(x => x.Equipado == true);
                             CanyasPescar[indiceCanya].Equipado = false;
                             CanyasPescar[contador].Equipado = true;
-                            MostrarCanyas(contador, nickname);
+                            MostrarCanyas(contador);
                         }
                         else
                         {
                             CanyasPescar[contador].Equipado = true;
-                            MostrarCanyas(contador, nickname);
+                            MostrarCanyas(contador);
                         }
                     }
-                    else MostrarCanyas(contador, nickname);
+                    else MostrarCanyas(contador);
                     break;
             }
         }
-        private void MostrarLoot(string nickname)
+        private void MostrarLoot()
         {
             ConsoleKeyInfo boton;
             Console.Clear();
@@ -161,22 +164,120 @@ namespace Fishing_Game_2d_Try.Memoria
             {
                 boton = Console.ReadKey(true);
             } while (boton.Key != ConsoleKey.Escape);
-            MostrarMenu(nickname);
         }
-        private void MostrarCajas(string nickname)
+        private void MostrarCajas(byte contador)
         {
             ConsoleKeyInfo boton;
-            Console.Clear();
-            for (int i = 0; i < cajas.Count; i++)
-            {
-                Console.Write("Cantidad: " + cajas[i].Cantidad);
-                Console.WriteLine("{0, 20}", cajas[i].Nombre);
-            }
             do
             {
+                Console.Clear();
+                for (int i = 0; i < cajas.Count; i++)
+                {
+                    if(i == contador) 
+                    {
+                        Console.ForegroundColor = ConsoleColor.Yellow;
+                        Console.Write("Cantidad: " + cajas[i].Cantidad);
+                        Console.WriteLine("{0, 20}", cajas[i].Nombre);
+                        Console.ForegroundColor = ConsoleColor.White;
+                    }
+                    else
+                    {
+                        Console.Write("Cantidad: " + cajas[i].Cantidad);
+                        Console.WriteLine("{0, 20}", cajas[i].Nombre);
+                    }
+                }
                 boton = Console.ReadKey(true);
-            } while (boton.Key != ConsoleKey.Escape);
-            MostrarMenu(nickname);
+                if (boton.Key == ConsoleKey.UpArrow && contador != 0)
+                    contador--;
+                if (boton.Key == ConsoleKey.DownArrow && contador != cajas.Count - 1)
+                    contador++;
+            }while(boton.Key != ConsoleKey.Escape && boton.Key != ConsoleKey.Enter);
+            if (boton.Key == ConsoleKey.Enter)
+                AbrirCaja(contador);
+        }
+        private void AbrirCaja(byte contador)
+        {
+            ConsoleKeyInfo boton;
+            string path = @"..\..\..\Items\loot.json";
+            string jsonLoot = File.ReadAllText(path);
+            List<Loot> lootBiblioteca = JsonSerializer.Deserialize<List<Loot>>(jsonLoot);
+            Random random= new Random();
+            int suerte = random.Next(cajas[contador].PrimerIndice, cajas[contador].UltimoIndice +1);
+            Loot itemLoot = lootBiblioteca.Find(x => x.PrimerIndice < suerte && x.UltimoIndice > suerte);
+
+            Console.Clear();
+            if (loot.Count == 0)
+            {
+                loot.Add(new Loot());
+                loot[0] = itemLoot;
+                loot[0].Cantidad++;
+                int oroGanado = random.Next(cajas[contador].OroPrimerIndice, cajas[contador].OroUltimoIndice + 1);
+                oro = oro + oroGanado;
+                if (cajas[contador].Cantidad == 1)
+                {
+                    cajas.RemoveAt(contador);
+                    if (contador > 0)
+                        contador--;
+                }
+                else
+                    cajas[contador].Cantidad--;
+                Console.WriteLine("Te ha tocado:" + itemLoot.Nombre + " + " + oroGanado + " de oro");
+                Console.WriteLine("");
+                Console.WriteLine("Pulsa Enter para continuar");
+                do
+                {
+                    boton = Console.ReadKey(true);
+                } while (boton.Key != ConsoleKey.Enter);
+            }
+            else
+            {
+                if(loot.Exists(x => x.Nombre == itemLoot.Nombre))
+                {
+                    int indiceItem = loot.FindIndex(x => x.Nombre == itemLoot.Nombre);
+                    loot[indiceItem].Cantidad++;
+                    int oroGanado = random.Next(cajas[contador].OroPrimerIndice, cajas[contador].OroUltimoIndice + 1);
+                    oro = oro + oroGanado;
+                    if (cajas[contador].Cantidad == 1)
+                    {
+                        cajas.RemoveAt(contador);
+                        if (contador > 0)
+                            contador--;
+                    }
+                    else
+                        cajas[contador].Cantidad--;
+                    Console.WriteLine("Te ha tocado:" + loot[indiceItem].Nombre + " + " + oroGanado + " de oro");
+                    Console.WriteLine("");
+                    Console.WriteLine("Pulsa Enter para continuar");
+                    do
+                    {
+                        boton = Console.ReadKey(true);
+                    } while (boton.Key != ConsoleKey.Enter);
+                }
+                else
+                {
+                    loot.Add(new Loot());
+                    loot[loot.Count - 1] = itemLoot;
+                    loot[loot.Count - 1].Cantidad++;
+                    int oroGanado = random.Next(cajas[contador].OroPrimerIndice, cajas[contador].OroUltimoIndice + 1);
+                    oro = oro + oroGanado;
+                    if (cajas[contador].Cantidad == 1)
+                    {
+                        cajas.RemoveAt(contador);
+                        if (contador > 0)
+                            contador--;
+                    }
+                    else
+                        cajas[contador].Cantidad--;
+                    Console.WriteLine("Te ha tocado:" + loot[loot.Count - 1].Nombre + " + " + oroGanado + " de oro");
+                    Console.WriteLine("");
+                    Console.WriteLine("Pulsa Enter para continuar");
+                    do
+                    {
+                        boton = Console.ReadKey(true);
+                    } while (boton.Key != ConsoleKey.Enter);
+                }
+            }
+            MostrarCajas(contador);
         }
     }
 }
