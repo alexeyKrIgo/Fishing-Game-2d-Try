@@ -34,7 +34,7 @@ namespace Fishing_Game_2d_Try.Canyas
                     boton = Console.ReadKey(true);
                 } while (boton.Key != ConsoleKey.Enter);
                 timer.Change(-1, -1);
-                if(animacion.Contador >= animacion.Inicio && animacion.Contador <= animacion.Final) //En caso de que se haya pasado el minijuego
+                if(animacion.ContadorReferencia >= animacion.Inicio && animacion.ContadorReferencia <= animacion.Final) //En caso de que se haya pasado el minijuego
                 {
 
                     inventario.Cajas.Add(new CajaTesoro());
@@ -60,7 +60,7 @@ namespace Fishing_Game_2d_Try.Canyas
                     boton = Console.ReadKey(true);
                 } while (boton.Key != ConsoleKey.Enter);
                 timer.Change(-1, -1);
-                if(animacion.Contador >= animacion.Inicio && animacion.Contador <= animacion.Final) //En caso de que se haya pasado el minijuego
+                if(animacion.ContadorReferencia >= animacion.Inicio && animacion.ContadorReferencia <= animacion.Final) //En caso de que se haya pasado el minijuego
                 {
                     if (inventario.Cajas.Exists(x => x.PrimerIndice <= item && x.UltimoIndice >= item)) //si el inventario ya contiene el item
                     {

@@ -14,11 +14,13 @@ namespace Fishing_Game_2d_Try.Partidas
         private int inicio; //Comienzo del rango de acierto
         private int final; //Final del rango de acierto
         private int contador;
+        private int contadorReferencia; //Se utiliza para pasar el contador "Real"
         private bool lado = true; //true = movimiento hacia la derecha/ false = "lo contrario"
         public bool Acierto { get { return acierto; }}
         public int Inicio { get { return inicio; }}  
         public int Final { get { return final; }}
         public int Contador { get { return contador; }}
+        public int ContadorReferencia { get { return contadorReferencia; } }
         public void AnimacionDificultad_1(object state)
         {
             Console.Clear();
@@ -63,9 +65,15 @@ namespace Fishing_Game_2d_Try.Partidas
             if (contador == 1)
                 lado = true;
             if (lado)
+            {
                 contador++;
+                contadorReferencia = contador - 1;
+            }
             else
+            {
                 contador--;
+                contadorReferencia = contador + 1;
+            }
         }
     }
 }

@@ -192,7 +192,7 @@ namespace Fishing_Game_2d_Try.Memoria
                 if (boton.Key == ConsoleKey.DownArrow && contador != cajas.Count - 1)
                     contador++;
             }while(boton.Key != ConsoleKey.Escape && boton.Key != ConsoleKey.Enter);
-            if (boton.Key == ConsoleKey.Enter)
+            if (boton.Key == ConsoleKey.Enter && cajas.Count != 0)
                 AbrirCaja(contador);
         }
         private void AbrirCaja(byte contador)
@@ -202,21 +202,21 @@ namespace Fishing_Game_2d_Try.Memoria
             string jsonLoot = File.ReadAllText(path);
             List<Loot> lootBiblioteca = JsonSerializer.Deserialize<List<Loot>>(jsonLoot);
             Random random= new Random();
-            int suerte = random.Next(cajas[contador].PrimerIndice, cajas[contador].UltimoIndice +1);
-            Loot itemLoot = lootBiblioteca.Find(x => x.PrimerIndice < suerte && x.UltimoIndice > suerte);
+            int suerte = random.Next(cajas[contador].PrimerIndice, cajas[contador].UltimoIndice - 1);
+            Loot itemLoot = lootBiblioteca.Find(x => x.PrimerIndice <= suerte && x.UltimoIndice >= suerte);
 
             Console.Clear();
-            if (loot.Count == 0)
+            if (loot.Count == 0) //En caso de que el inventario (loot) esté vacio
             {
                 loot.Add(new Loot());
                 loot[0] = itemLoot;
                 loot[0].Cantidad++;
                 int oroGanado = random.Next(cajas[contador].OroPrimerIndice, cajas[contador].OroUltimoIndice + 1);
                 oro = oro + oroGanado;
-                if (cajas[contador].Cantidad == 1)
+                if (cajas[contador].Cantidad == 1) //Borrar las cajas de la interfaz en caso de que el pescador se quede sin las cajas de ese tipo
                 {
                     cajas.RemoveAt(contador);
-                    if (contador > 0)
+                    if (contador > 0) //Para que el contador no supere el .Count de la lista
                         contador--;
                 }
                 else
@@ -229,7 +229,7 @@ namespace Fishing_Game_2d_Try.Memoria
                     boton = Console.ReadKey(true);
                 } while (boton.Key != ConsoleKey.Enter);
             }
-            else
+            else //Para el inventario (loot) no vacío
             {
                 if(loot.Exists(x => x.Nombre == itemLoot.Nombre))
                 {
@@ -237,7 +237,7 @@ namespace Fishing_Game_2d_Try.Memoria
                     loot[indiceItem].Cantidad++;
                     int oroGanado = random.Next(cajas[contador].OroPrimerIndice, cajas[contador].OroUltimoIndice + 1);
                     oro = oro + oroGanado;
-                    if (cajas[contador].Cantidad == 1)
+                    if (cajas[contador].Cantidad == 1) //Borrar las cajas de la interfaz en caso de que el pescador se quede sin las cajas de ese tipo
                     {
                         cajas.RemoveAt(contador);
                         if (contador > 0)
@@ -253,7 +253,7 @@ namespace Fishing_Game_2d_Try.Memoria
                         boton = Console.ReadKey(true);
                     } while (boton.Key != ConsoleKey.Enter);
                 }
-                else
+                else //Si el inventario (loot) no está vacío, pero no contiene ese item
                 {
                     loot.Add(new Loot());
                     loot[loot.Count - 1] = itemLoot;

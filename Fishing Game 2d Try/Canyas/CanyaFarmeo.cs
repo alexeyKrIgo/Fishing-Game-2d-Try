@@ -31,14 +31,14 @@ namespace Fishing_Game_2d_Try.Canyas
                     boton = Console.ReadKey(true);
                 } while (boton.Key != ConsoleKey.Enter);
                 timer.Change(-1, -1);
-                if (animacion.Contador >= animacion.Inicio && animacion.Contador <= animacion.Final) //En caso de se haya pasado el minijuego
+                if (animacion.ContadorReferencia >= animacion.Inicio && animacion.ContadorReferencia <= animacion.Final) //En caso de se haya pasado el minijuego
                 {
 
                     inventario.Loot.Add(new Loot());
                     inventario.Loot[0] = loot.Find(x => x.PrimerIndice <= item && x.UltimoIndice >= item);
-                    inventario.Loot[0].Cantidad++;
+                    inventario.Loot[0].Cantidad += 2;
                     Console.WriteLine("");
-                    Console.WriteLine("Has obtenido: " + inventario.Loot[0].Nombre + "; pulsa Enter para continuar");
+                    Console.WriteLine("Has obtenido: " + inventario.Loot[0].Nombre + "*2; pulsa Enter para continuar");
                 }
                 else
                 {
@@ -57,22 +57,22 @@ namespace Fishing_Game_2d_Try.Canyas
                     boton = Console.ReadKey(true);
                 } while (boton.Key != ConsoleKey.Enter);
                 timer.Change(-1, -1);
-                if (animacion.Contador >= animacion.Inicio && animacion.Contador <= animacion.Final) //En caso de que se haya pasado el juego
+                if (animacion.ContadorReferencia >= animacion.Inicio && animacion.ContadorReferencia <= animacion.Final) //En caso de que se haya pasado el juego
                 {
                     if (inventario.Loot.Exists(x => x.PrimerIndice <= item && x.UltimoIndice >= item)) //Si ya hay un item de ese tipo en el inventario
                     {
                         int indiceItem = inventario.Loot.FindIndex(x => x.PrimerIndice <= item && x.UltimoIndice >= item);
-                        inventario.Loot[indiceItem].Cantidad++;
+                        inventario.Loot[indiceItem].Cantidad += 2;
                         Console.WriteLine("");
-                        Console.WriteLine("Has obtenido: " + inventario.Loot[indiceItem].Nombre + "; pulsa Enter para continuar");
+                        Console.WriteLine("Has obtenido: " + inventario.Loot[indiceItem].Nombre + "*2; pulsa Enter para continuar");
                     }
                     else
                     {
                         inventario.Loot.Add(new Loot());
                         inventario.Loot[inventario.Loot.Count - 1] = loot.Find(x => x.PrimerIndice <= item && x.UltimoIndice >= item);
-                        inventario.Loot[inventario.Loot.Count - 1].Cantidad++;
+                        inventario.Loot[inventario.Loot.Count - 1].Cantidad += 2;
                         Console.WriteLine("");
-                        Console.WriteLine("Has obtenido: " + inventario.Loot[inventario.Loot.Count - 1].Nombre + "; pulsa Enter para continuar");
+                        Console.WriteLine("Has obtenido: " + inventario.Loot[inventario.Loot.Count - 1].Nombre + "*2; pulsa Enter para continuar");
                     }
                 }
                 else
