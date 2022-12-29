@@ -1,1 +1,173 @@
-[]
+[
+  {
+    "Nickname": "Pescador",
+    "Inventario": {
+      "ID": 0,
+      "CanyasPescar": [
+        {
+          "Nombre": "Ca\u00F1a sin Cebo",
+          "Acierto": 200,
+          "PrimerIndice": 1,
+          "UltimoIndice": 100,
+          "Equipado": true
+        }
+      ],
+      "Ingredientes": [],
+      "Oro": 0,
+      "Loot": [],
+      "Cajas": [
+        {
+          "Nombre": "Caja B\u00E1sica",
+          "Cantidad": 1,
+          "PrimerIndice": 1,
+          "UltimoIndice": 95,
+          "Velocidad": 100,
+          "OroPrimerIndice": 0,
+          "OroUltimoIndice": 10
+        }
+      ]
+    },
+    "Oficio": "Cazador de Tesoros"
+  },
+  {
+    "Nickname": "Tradicional",
+    "Inventario": {
+      "ID": 0,
+      "CanyasPescar": [
+        {
+          "Nombre": "Ca\u00F1a sin Cebo",
+          "Acierto": 200,
+          "PrimerIndice": 1,
+          "UltimoIndice": 95,
+          "Equipado": true
+        }
+      ],
+      "Ingredientes": [],
+      "Oro": 0,
+      "Loot": [
+        {
+          "Nombre": "Salmon",
+          "Cantidad": 4,
+          "PrimerIndice": 86,
+          "UltimoIndice": 95,
+          "Velocidad": 100,
+          "Precio": 10
+        },
+        {
+          "Nombre": "Sardina",
+          "Cantidad": 2,
+          "PrimerIndice": 1,
+          "UltimoIndice": 50,
+          "Velocidad": 100,
+          "Precio": 1
+        },
+        {
+          "Nombre": "Carpa",
+          "Cantidad": 2,
+          "PrimerIndice": 51,
+          "UltimoIndice": 75,
+          "Velocidad": 100,
+          "Precio": 2
+        },
+        {
+          "Nombre": "Salmon",
+          "Cantidad": 4,
+          "PrimerIndice": 86,
+          "UltimoIndice": 95,
+          "Velocidad": 100,
+          "Precio": 10
+        },
+        {
+          "Nombre": "Sardina",
+          "Cantidad": 2,
+          "PrimerIndice": 1,
+          "UltimoIndice": 50,
+          "Velocidad": 100,
+          "Precio": 1
+        },
+        {
+          "Nombre": "Salmon",
+          "Cantidad": 4,
+          "PrimerIndice": 86,
+          "UltimoIndice": 95,
+          "Velocidad": 100,
+          "Precio": 10
+        },
+        {
+          "Nombre": "Sardina",
+          "Cantidad": 2,
+          "PrimerIndice": 1,
+          "UltimoIndice": 50,
+          "Velocidad": 100,
+          "Precio": 1
+        },
+        {
+          "Nombre": "Salmon",
+          "Cantidad": 4,
+          "PrimerIndice": 86,
+          "UltimoIndice": 95,
+          "Velocidad": 100,
+          "Precio": 10
+        },
+        {
+          "Nombre": "Sardina",
+          "Cantidad": 2,
+          "PrimerIndice": 1,
+          "UltimoIndice": 50,
+          "Velocidad": 100,
+          "Precio": 1
+        },
+        {
+          "Nombre": "Salmon",
+          "Cantidad": 4,
+          "PrimerIndice": 86,
+          "UltimoIndice": 95,
+          "Velocidad": 100,
+          "Precio": 10
+        },
+        {
+          "Nombre": "Sardina",
+          "Cantidad": 2,
+          "PrimerIndice": 1,
+          "UltimoIndice": 50,
+          "Velocidad": 100,
+          "Precio": 1
+        },
+        {
+          "Nombre": "Salmon",
+          "Cantidad": 4,
+          "PrimerIndice": 86,
+          "UltimoIndice": 95,
+          "Velocidad": 100,
+          "Precio": 10
+        },
+        {
+          "Nombre": "Sardina",
+          "Cantidad": 2,
+          "PrimerIndice": 1,
+          "UltimoIndice": 50,
+          "Velocidad": 100,
+          "Precio": 1
+        },
+        {
+          "Nombre": "Salmon",
+          "Cantidad": 4,
+          "PrimerIndice": 86,
+          "UltimoIndice": 95,
+          "Velocidad": 100,
+          "Precio": 10
+        },
+        {
+          "Nombre": "Sardina",
+          "Cantidad": 2,
+          "PrimerIndice": 1,
+          "UltimoIndice": 50,
+          "Velocidad": 100,
+          "Precio": 1
+        }
+      ],
+      "Cajas": []
+    },
+    "Oficio": "Pescador Tradicional"
+  }
+]

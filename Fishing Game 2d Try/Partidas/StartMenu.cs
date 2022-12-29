@@ -133,7 +133,7 @@ namespace Fishing_Game_2d_Try.Partidas
                     do
                     {
                         boton = Console.ReadKey(true); //para darle a enter y continuar con introduccion de nombre
-                    } while (boton.Key != ConsoleKey.Enter);
+                    } while (boton.Key != ConsoleKey.Escape);
                 }
             }
             control = true;

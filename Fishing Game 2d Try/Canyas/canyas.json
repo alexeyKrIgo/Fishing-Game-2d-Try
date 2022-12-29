@@ -3,6 +3,13 @@
     "Nombre": "Ca\u00F1a sin Cebo",
     "Acierto": 200,
     "PrimerIndice": 1,
+    "UltimoIndice": 95,
+    "Equipado": false
+  },
+  {
+    "Nombre": "Ca\u00F1a con Cebo",
+    "Acierto": 210,
+    "PrimerIndice": 1,
     "UltimoIndice": 100,
     "Equipado": false
   }

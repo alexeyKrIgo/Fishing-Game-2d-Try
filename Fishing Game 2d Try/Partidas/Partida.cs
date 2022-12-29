@@ -59,8 +59,12 @@ namespace Fishing_Game_2d_Try.Partidas
                         MostrarMenu(pescador);
                     }
                     break;
+                case 1:
+                    Tienda tienda = new Tienda(); tienda.MostrarMenu(pescador); MostrarMenu(pescador); break;
                 case 2:
                     pescador.Inventario.MostrarMenu(pescador.Nickname); MostrarMenu(pescador); break;
+                //No hay case 3 porque esto permite que la función termine al seleccionar la cuarta opción y se guarde el progreso del pescador
+                //en la clase StartMenu
             }
         }
     }

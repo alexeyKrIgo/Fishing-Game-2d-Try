@@ -42,4 +42,14 @@ class Program
                 Console.WriteLine(nickname + ": " + "{0,20}: {1}", "Oro", oro);
         }
     }
+    public static void TextWriterVender(int oro, string nickname)
+    {
+        for (byte i = 0; i < 10; i++)
+        {
+            if (i < 9)
+                Console.WriteLine("");
+            else
+                Console.WriteLine(nickname + ": " + oro + " oro");
+        }
+    }
 }
